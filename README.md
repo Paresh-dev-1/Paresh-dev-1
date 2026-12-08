@@ -114,15 +114,6 @@ AI-powered knowledge base focused on document processing, chunking, embeddings, 
 
 ---
 
-## 📊 GitHub Stats
-
-<div align="center">
-  <img height="175" src="https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api?username=paresh-patil-11&show_icons=true&theme=radical&include_all_commits=true" alt="GitHub statistics" />
-  <img height="175" src="https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api/top-langs/?username=paresh-patil-11&layout=compact&theme=radical" alt="Top languages" />
-</div>
-
----
-
 ## 🌱 Currently
 
 - Building full-stack AI applications with Next.js and Node.js
