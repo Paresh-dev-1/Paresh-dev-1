@@ -160,7 +160,7 @@ export class Card {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.width} ${this.height}" width="${this.width}" height="${this.height}" role="img">`
       + `<title>${esc(this.title)}</title><style>${style.replaceAll('<', '\\3c ')}</style>`
       + (this.defs.length ? `<defs>${this.defs.join('')}</defs>` : '')
-      + `<rect width="${this.width}" height="${this.height}" rx="14" fill="${this.colors.card}"/>`
+      + `<rect x="1" y="1" width="${this.width - 2}" height="${this.height - 2}" rx="14" fill="${this.colors.card}" stroke="${this.colors.border}" stroke-width="2"/>`
       + `${this.body.join('')}</svg>\n`;
   }
 }
