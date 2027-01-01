@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const token = process.env.GITHUB_TOKEN;
 if (!token) {
-  console.log('No GITHUB_TOKEN set, so nothing was fetched. Cards will use sample data until there is a fetch.');
+  console.log('No GITHUB_TOKEN set, so nothing was fetched. The cards keep the numbers they have.');
   process.exit(0);
 }
 

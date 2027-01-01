@@ -2,8 +2,9 @@
   "username": "Paresh-dev-1",
   "name": "PARESH",
   "fullName": "Paresh Patil",
-  "role": "AI full stack developer who builds RAG and agent apps",
+  "role": "AI Full Stack Developer | MERN Stack | Generative AI",
   "location": "Pune, India",
+  "summary": "I build and deploy full stack web applications, and AI features that use RAG and LLMs.",
   "photo": {
     "file": "profile/photo.jpg",
     "crop": { "x": 200, "y": 24, "size": 126 },
@@ -14,73 +15,135 @@
     ]
   },
   "about": [
-    { "message": "Build an AI knowledge base at Waybeyond.tech", "date": "today" },
-    { "message": "Explore RAG pipelines, LLM integration and AI assistants", "date": "this week" },
-    { "message": "Ship features for an Athlete Management System", "date": "2026" },
-    { "message": "Start freelancing as a full stack developer", "date": "Jun 2025" }
+    {"date": "Jan 2026 - Present", "message": "Associate Software Developer at Waybeyond.tech, working on an Athlete Management System and an AI-powered knowledge base"},
+    {"date": "Jun 2025 - Jan 2026", "message": "Freelance full stack developer, building client web applications from database design to production deployment"},
+    {"date": "Dec 2021 - Jun 2025", "message": "B.Tech in Computer Science, R. C. Patel Institute of Technology, Shirpur"}
   ],
   "stack": [
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "TypeScript", "icon": "typescript" },
-    { "name": "React", "icon": "react" },
-    { "name": "Next.js", "icon": "nextdotjs" },
-    { "name": "Tailwind CSS", "icon": "tailwindcss" },
-    { "name": "Node.js", "icon": "nodedotjs" },
-    { "name": "Express", "icon": "express" },
-    { "name": "MongoDB", "icon": "mongodb" },
-    { "name": "PostgreSQL", "icon": "postgresql" },
-    { "name": "Qdrant", "icon": "qdrant" },
-    { "name": "LangChain", "icon": "langchain" },
-    { "name": "LangGraph", "icon": "langgraph" },
-    { "name": "OpenAI API", "icon": "openai" },
-    { "name": "Claude API", "icon": "claude" },
-    { "name": "MCP", "icon": "modelcontextprotocol" },
-    { "name": "Docker", "icon": "docker" }
+    {
+      "group": "Languages",
+      "items": [
+        { "name": "JavaScript", "icon": "javascript" },
+        { "name": "TypeScript", "icon": "typescript" }
+      ]
+    },
+    {
+      "group": "Generative AI",
+      "items": [
+        { "name": "OpenAI API", "icon": "openai" },
+        { "name": "Claude API", "icon": "claude" },
+        { "name": "LLMs" },
+        { "name": "Prompt Engineering" },
+        { "name": "RAG" },
+        { "name": "Hybrid RAG" },
+        { "name": "Embeddings" },
+        { "name": "Vector Search" },
+        { "name": "Text Chunking" },
+        { "name": "Reranking" },
+        { "name": "Structured Outputs" }
+      ]
+    },
+    {
+      "group": "Agentic AI",
+      "items": [
+        { "name": "LangChain.js", "icon": "langchain" },
+        { "name": "LangGraph", "icon": "langgraph" },
+        { "name": "Model Context Protocol", "icon": "modelcontextprotocol" },
+        { "name": "OpenAI Agents SDK", "icon": "openai" },
+        { "name": "Claude Agent SDK", "icon": "claude" },
+        { "name": "AI Agents" },
+        { "name": "Multi-Agent Systems" },
+        { "name": "Tool Calling" },
+        { "name": "AI Guardrails" }
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        { "name": "Next.js", "icon": "nextdotjs" },
+        { "name": "React.js", "icon": "react" },
+        { "name": "React Flow", "icon": "xyflow" },
+        { "name": "Tailwind CSS", "icon": "tailwindcss" },
+        { "name": "Bootstrap", "icon": "bootstrap" },
+        { "name": "HTML5", "icon": "html5" },
+        { "name": "CSS3", "icon": "css" }
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        { "name": "Node.js", "icon": "nodedotjs" },
+        { "name": "Express.js", "icon": "express" },
+        { "name": "JWT", "icon": "jsonwebtokens" },
+        { "name": "REST APIs" },
+        { "name": "Server-Sent Events" },
+        { "name": "Background Workers" }
+      ]
+    },
+    {
+      "group": "Databases",
+      "items": [
+        { "name": "MongoDB", "icon": "mongodb" },
+        { "name": "PostgreSQL", "icon": "postgresql" },
+        { "name": "MySQL", "icon": "mysql" },
+        { "name": "Qdrant", "icon": "qdrant" },
+        { "name": "Neo4j", "icon": "neo4j" }
+      ]
+    },
+    {
+      "group": "Cloud & Tools",
+      "items": [
+        { "name": "AWS S3", "icon": "amazons3" },
+        { "name": "Docker", "icon": "docker" },
+        { "name": "Kubernetes", "icon": "kubernetes" },
+        { "name": "Git", "icon": "git" },
+        { "name": "GitHub", "icon": "github" },
+        { "name": "Postman", "icon": "postman" },
+        { "name": "Ollama", "icon": "ollama" },
+        { "name": "CI/CD" }
+      ]
+    }
   ],
   "projects": [
     {
-      "name": "AutoWiki AI",
-      "link": "",
-      "description": "Agentic app that analyses GitHub repositories and writes their documentation.",
-      "language": "TypeScript",
-      "tags": ["Next.js", "MCP", "Multi-agent"]
-    },
-    {
       "name": "EnablerAI",
       "link": "",
-      "description": "AI research assistant that answers questions across documents and cites its sources.",
-      "language": "JavaScript",
-      "tags": ["Next.js", "Qdrant", "Hybrid RAG"]
+      "description": "AI research assistant for multi-document Q&A, with Hybrid RAG, reranking, source citations and real-time answer streaming.",
+      "tags": ["Next.js", "Node.js", "Qdrant", "RAG"]
+    },
+    {
+      "name": "AutoWiki AI",
+      "link": "",
+      "description": "Agentic app that analyses GitHub repositories and writes their documentation, with semantic code search and multi-agent workflows.",
+      "tags": ["Next.js", "TypeScript", "RAG", "MCP"]
     },
     {
       "name": "VenkateshAastro",
       "link": "https://venkateshaastro.com",
-      "description": "Full-stack astrology web app with an admin dashboard and JWT authentication.",
-      "language": "JavaScript",
-      "tags": ["React", "Express", "PostgreSQL"]
+      "description": "Full-stack astrology web application with an interactive admin dashboard and JWT-based authentication.",
+      "tags": ["React.js", "Express.js", "PostgreSQL"]
     },
     {
       "name": "Athlete Management System",
       "link": "https://www.linkedin.com/posts/waybeyondtech_waybeyond-ams-teamappreciation-activity-7445832880724803584-ems2",
-      "description": "Sports platform I contribute to as a developer at Waybeyond.tech.",
-      "language": "JavaScript",
-      "tags": ["Next.js", "Express", "MongoDB"]
+      "description": "Sports platform I contribute to as an Associate Software Developer at Waybeyond.tech.",
+      "tags": ["Next.js", "Express.js", "MongoDB"]
     }
   ],
   "links": [
-    { "label": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/paresh_.11" },
-    { "label": "GitHub", "icon": "github", "url": "https://github.com/Paresh-dev-1" },
-    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/pareshpatil11/" },
-    { "label": "Email", "icon": "email", "url": "mailto:pareshpatil.rcpit@gmail.com" }
+    {"label": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/paresh_.11"},
+    {"label": "GitHub", "icon": "github", "url": "https://github.com/Paresh-dev-1"},
+    {"label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/pareshpatil11/"},
+    {"label": "Email", "icon": "email", "url": "mailto:pareshpatil.rcpit@gmail.com"}
   ],
   "colors": {
     "light": {
-      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "secondary": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#FFFFFF", "border": "#D1D9E0", "text": "#1F2328", "secondary": "#59636E",
+      "squares": ["#EBEDF0", "#9BE9A8", "#40C463", "#30A14E", "#216E39"]
     },
     "dark": {
-      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "secondary": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#0D1117", "border": "#3D444D", "text": "#F0F6FC", "secondary": "#9198A1",
+      "squares": ["#1B222B", "#0E4429", "#006D32", "#26A641", "#39D353"]
     }
   }
 }

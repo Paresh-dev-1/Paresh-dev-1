@@ -1,16 +1,62 @@
 <!-- Written by profile/render.mjs. Edit profile/config.json instead of this file. -->
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg"><img src="./profile/cards/header-light.svg" width="100%" alt="Paresh Patil. AI full stack developer who builds RAG and agent apps. Pune, India"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg"><img src="./profile/cards/header-light.svg" width="100%" alt="Pixel portrait of Paresh Patil next to the name PARESH, drawn in squares"></picture>
 </p>
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg"><img src="./profile/cards/about-light.svg" width="100%" alt="About, as a git log. Build an AI knowledge base at Waybeyond.tech (today). Explore RAG pipelines, LLM integration and AI assistants (this week). Ship features for an Athlete Management System (2026). Start freelancing as a full stack developer (Jun 2025)"></picture>
-</p>
+# Paresh Patil
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stack-light.svg"><img src="./profile/cards/stack-light.svg" width="100%" alt="Stack: JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Express, MongoDB, PostgreSQL, Qdrant, LangChain, LangGraph, OpenAI API, Claude API, MCP, Docker"></picture>
-</p>
+**AI Full Stack Developer | MERN Stack | Generative AI**<br>Pune, India
+
+I build and deploy full stack web applications, and AI features that use RAG and LLMs.
+
+<a href="https://www.instagram.com/paresh_.11"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/instagram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/instagram-light.svg"><img src="./profile/cards/icons/instagram-light.svg" height="18" alt="Instagram logo"></picture>&nbsp;Instagram</a> &emsp;<a href="https://github.com/Paresh-dev-1"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/github-light.svg"><img src="./profile/cards/icons/github-light.svg" height="18" alt="GitHub logo"></picture>&nbsp;GitHub</a> &emsp;<a href="https://www.linkedin.com/in/pareshpatil11/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/linkedin-light.svg"><img src="./profile/cards/icons/linkedin-light.svg" height="18" alt="LinkedIn logo"></picture>&nbsp;LinkedIn</a> &emsp;<a href="mailto:pareshpatil.rcpit@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/email-light.svg"><img src="./profile/cards/icons/email-light.svg" height="18" alt="Email logo"></picture>&nbsp;Email</a>
+
+## About me
+
+- **Jan 2026 - Present:** Associate Software Developer at Waybeyond.tech, working on an Athlete Management System and an AI-powered knowledge base
+- **Jun 2025 - Jan 2026:** Freelance full stack developer, building client web applications from database design to production deployment
+- **Dec 2021 - Jun 2025:** B.Tech in Computer Science, R. C. Patel Institute of Technology, Shirpur
+
+## Tech stack
+
+<table>
+<tr><th align="left">Languages</th><td><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/javascript-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/javascript-light.svg"><img src="./profile/cards/icons/javascript-light.svg" height="18" alt="JavaScript logo"></picture>&nbsp;JavaScript &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/typescript-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/typescript-light.svg"><img src="./profile/cards/icons/typescript-light.svg" height="18" alt="TypeScript logo"></picture>&nbsp;TypeScript</td></tr>
+<tr><th align="left">Generative&nbsp;AI</th><td><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/openai-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/openai-light.svg"><img src="./profile/cards/icons/openai-light.svg" height="18" alt="OpenAI API logo"></picture>&nbsp;OpenAI&nbsp;API &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/claude-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/claude-light.svg"><img src="./profile/cards/icons/claude-light.svg" height="18" alt="Claude API logo"></picture>&nbsp;Claude&nbsp;API<br>LLMs · Prompt Engineering · RAG · Hybrid RAG · Embeddings · Vector Search · Text Chunking · Reranking · Structured Outputs</td></tr>
+<tr><th align="left">Agentic&nbsp;AI</th><td><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/langchain-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/langchain-light.svg"><img src="./profile/cards/icons/langchain-light.svg" height="18" alt="LangChain.js logo"></picture>&nbsp;LangChain.js &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/langgraph-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/langgraph-light.svg"><img src="./profile/cards/icons/langgraph-light.svg" height="18" alt="LangGraph logo"></picture>&nbsp;LangGraph &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/modelcontextprotocol-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/modelcontextprotocol-light.svg"><img src="./profile/cards/icons/modelcontextprotocol-light.svg" height="18" alt="Model Context Protocol logo"></picture>&nbsp;Model&nbsp;Context&nbsp;Protocol &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/openai-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/openai-light.svg"><img src="./profile/cards/icons/openai-light.svg" height="18" alt="OpenAI Agents SDK logo"></picture>&nbsp;OpenAI&nbsp;Agents&nbsp;SDK<br><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/claude-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/claude-light.svg"><img src="./profile/cards/icons/claude-light.svg" height="18" alt="Claude Agent SDK logo"></picture>&nbsp;Claude&nbsp;Agent&nbsp;SDK<br>AI Agents · Multi-Agent Systems · Tool Calling · AI Guardrails</td></tr>
+<tr><th align="left">Frontend</th><td><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/nextdotjs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/nextdotjs-light.svg"><img src="./profile/cards/icons/nextdotjs-light.svg" height="18" alt="Next.js logo"></picture>&nbsp;Next.js &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/react-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/react-light.svg"><img src="./profile/cards/icons/react-light.svg" height="18" alt="React.js logo"></picture>&nbsp;React.js &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/xyflow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/xyflow-light.svg"><img src="./profile/cards/icons/xyflow-light.svg" height="18" alt="React Flow logo"></picture>&nbsp;React&nbsp;Flow &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/tailwindcss-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/tailwindcss-light.svg"><img src="./profile/cards/icons/tailwindcss-light.svg" height="18" alt="Tailwind CSS logo"></picture>&nbsp;Tailwind&nbsp;CSS<br><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/bootstrap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/bootstrap-light.svg"><img src="./profile/cards/icons/bootstrap-light.svg" height="18" alt="Bootstrap logo"></picture>&nbsp;Bootstrap &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/html5-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/html5-light.svg"><img src="./profile/cards/icons/html5-light.svg" height="18" alt="HTML5 logo"></picture>&nbsp;HTML5 &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/css-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/css-light.svg"><img src="./profile/cards/icons/css-light.svg" height="18" alt="CSS3 logo"></picture>&nbsp;CSS3</td></tr>
+<tr><th align="left">Backend</th><td><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/nodedotjs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/nodedotjs-light.svg"><img src="./profile/cards/icons/nodedotjs-light.svg" height="18" alt="Node.js logo"></picture>&nbsp;Node.js &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/express-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/express-light.svg"><img src="./profile/cards/icons/express-light.svg" height="18" alt="Express.js logo"></picture>&nbsp;Express.js &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/jsonwebtokens-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/jsonwebtokens-light.svg"><img src="./profile/cards/icons/jsonwebtokens-light.svg" height="18" alt="JWT logo"></picture>&nbsp;JWT<br>REST APIs · Server-Sent Events · Background Workers</td></tr>
+<tr><th align="left">Databases</th><td><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/mongodb-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/mongodb-light.svg"><img src="./profile/cards/icons/mongodb-light.svg" height="18" alt="MongoDB logo"></picture>&nbsp;MongoDB &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/postgresql-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/postgresql-light.svg"><img src="./profile/cards/icons/postgresql-light.svg" height="18" alt="PostgreSQL logo"></picture>&nbsp;PostgreSQL &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/mysql-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/mysql-light.svg"><img src="./profile/cards/icons/mysql-light.svg" height="18" alt="MySQL logo"></picture>&nbsp;MySQL &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/qdrant-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/qdrant-light.svg"><img src="./profile/cards/icons/qdrant-light.svg" height="18" alt="Qdrant logo"></picture>&nbsp;Qdrant<br><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/neo4j-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/neo4j-light.svg"><img src="./profile/cards/icons/neo4j-light.svg" height="18" alt="Neo4j logo"></picture>&nbsp;Neo4j</td></tr>
+<tr><th align="left">Cloud&nbsp;&amp;&nbsp;Tools</th><td><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/amazons3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/amazons3-light.svg"><img src="./profile/cards/icons/amazons3-light.svg" height="18" alt="AWS S3 logo"></picture>&nbsp;AWS&nbsp;S3 &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/docker-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/docker-light.svg"><img src="./profile/cards/icons/docker-light.svg" height="18" alt="Docker logo"></picture>&nbsp;Docker &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/kubernetes-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/kubernetes-light.svg"><img src="./profile/cards/icons/kubernetes-light.svg" height="18" alt="Kubernetes logo"></picture>&nbsp;Kubernetes &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/git-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/git-light.svg"><img src="./profile/cards/icons/git-light.svg" height="18" alt="Git logo"></picture>&nbsp;Git<br><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/github-light.svg"><img src="./profile/cards/icons/github-light.svg" height="18" alt="GitHub logo"></picture>&nbsp;GitHub &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/postman-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/postman-light.svg"><img src="./profile/cards/icons/postman-light.svg" height="18" alt="Postman logo"></picture>&nbsp;Postman &emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/icons/ollama-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/icons/ollama-light.svg"><img src="./profile/cards/icons/ollama-light.svg" height="18" alt="Ollama logo"></picture>&nbsp;Ollama<br>CI/CD</td></tr>
+</table>
+
+## Projects
+
+### EnablerAI
+
+AI research assistant for multi-document Q&amp;A, with Hybrid RAG, reranking, source citations and real-time answer streaming.
+
+<code>Next.js</code> <code>Node.js</code> <code>Qdrant</code> <code>RAG</code>
+
+### AutoWiki AI
+
+Agentic app that analyses GitHub repositories and writes their documentation, with semantic code search and multi-agent workflows.
+
+<code>Next.js</code> <code>TypeScript</code> <code>RAG</code> <code>MCP</code>
+
+### <a href="https://venkateshaastro.com">VenkateshAastro</a>
+
+Full-stack astrology web application with an interactive admin dashboard and JWT-based authentication.
+
+<code>React.js</code> <code>Express.js</code> <code>PostgreSQL</code>
+
+### <a href="https://www.linkedin.com/posts/waybeyondtech_waybeyond-ams-teamappreciation-activity-7445832880724803584-ems2">Athlete Management System</a>
+
+Sports platform I contribute to as an Associate Software Developer at Waybeyond.tech.
+
+<code>Next.js</code> <code>Express.js</code> <code>MongoDB</code>
+
+## GitHub activity
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-light.svg" width="49%" alt="GitHub stats: Commits 5, PRs 0, Issues 0, Stars 0, Repos 1. Tower heights use a log scale."></picture>
@@ -19,29 +65,4 @@
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-light.svg" width="100%" alt="Contributions in the last year: 5 contributions, 28 Dec 2025 - 1 Jan 2027. 0 days current streak. 1 day longest streak, 8 Dec 2026"></picture>
-</p>
-
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-light.svg"><img src="./profile/cards/projects-light.svg" width="100%" alt="Projects"></picture>
-</p>
-
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg"><img src="./profile/cards/project-1-light.svg" width="49%" alt="AutoWiki AI: Agentic app that analyses GitHub repositories and writes their documentation. TypeScript. Next.js, MCP, Multi-agent"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg"><img src="./profile/cards/project-2-light.svg" width="49%" alt="EnablerAI: AI research assistant that answers questions across documents and cites its sources. JavaScript. Next.js, Qdrant, Hybrid RAG"></picture>
-</p>
-
-<p align="center">
-  <a href="https://venkateshaastro.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg"><img src="./profile/cards/project-3-light.svg" width="49%" alt="VenkateshAastro: Full-stack astrology web app with an admin dashboard and JWT authentication. JavaScript. React, Express, PostgreSQL"></picture></a>
-  <a href="https://www.linkedin.com/posts/waybeyondtech_waybeyond-ams-teamappreciation-activity-7445832880724803584-ems2"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-4-light.svg"><img src="./profile/cards/project-4-light.svg" width="49%" alt="Athlete Management System: Sports platform I contribute to as a developer at Waybeyond.tech. JavaScript. Next.js, Express, MongoDB"></picture></a>
-</p>
-
-<p align="center">
-  <a href="https://www.instagram.com/paresh_.11"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-1-light.svg"><img src="./profile/cards/link-1-light.svg" width="23%" alt="Instagram"></picture></a>
-  <a href="https://github.com/Paresh-dev-1"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg"><img src="./profile/cards/link-2-light.svg" width="23%" alt="GitHub"></picture></a>
-  <a href="https://www.linkedin.com/in/pareshpatil11/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-3-light.svg"><img src="./profile/cards/link-3-light.svg" width="23%" alt="LinkedIn"></picture></a>
-  <a href="mailto:pareshpatil.rcpit@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-4-light.svg"><img src="./profile/cards/link-4-light.svg" width="23%" alt="Email"></picture></a>
-</p>
-
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light.svg"><img src="./profile/cards/footer-light.svg" width="100%" alt="git push origin main. Everything up-to-date"></picture>
 </p>
