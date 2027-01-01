@@ -16,7 +16,7 @@ const box = (col, row, w, h) => [...line(col, row, w), ...Array.from({ length: h
 /** Lights cells one after another, `each` seconds apart. */
 const light = (card, cells, fill, start, each) => cells.map(([c, r], i) => card.rect(...at(c, r), SIZE, fill, card.anim('pop', start + i * each))).join('');
 /** A pulse that keeps travelling along cells which are already lit. */
-const pulse = (card, cells, fill, seconds = 2.4) => cells.map(([c, r], i) => card.rect(...at(c, r), SIZE, fill, card.twinkle(i / cells.length, seconds))).join('');
+const pulse = (card, cells, fill, seconds = 5) => cells.map(([c, r], i) => card.rect(...at(c, r), SIZE, fill, card.twinkle(i / cells.length, seconds))).join('');
 
 /** Documents feed a stream that becomes an answer with its sources. */
 function answers(card, colors) {
@@ -28,10 +28,10 @@ function answers(card, colors) {
     light(card, box(1, 1, 6, 8), sq[2], 0.1, 0.02), light(card, box(8, 1, 6, 8), sq[2], 0.3, 0.02),
     ...[3, 4, 6].map((row, i) => light(card, line(3, row, i === 2 ? 1 : 2), sq[1], 0.6 + i * 0.1, 0.05)),
     ...[3, 4, 6].map((row, i) => light(card, line(10, row, i === 2 ? 1 : 2), sq[1], 0.8 + i * 0.1, 0.05)),
-    light(card, stream, sq[1], 1, 0.05), pulse(card, stream, sq[4], 1.8),
+    light(card, stream, sq[1], 1, 0.05), pulse(card, stream, sq[4], 4),
     light(card, bubble, sq[3], 1.3, 0.015),
     light(card, line(27, 2, 9), sq[4], 1.9, 0.05), light(card, line(27, 3, 6), sq[4], 2.3, 0.05),
-    light(card, [[27, 5], [29, 5], [31, 5]], sq[2], 2.7, 0.1), pulse(card, [[27, 5], [29, 5], [31, 5]], sq[4], 3),
+    light(card, [[27, 5], [29, 5], [31, 5]], sq[2], 2.7, 0.1), pulse(card, [[27, 5], [29, 5], [31, 5]], sq[4], 6),
   ].join('');
 }
 
@@ -52,7 +52,7 @@ function pages(card, colors) {
     light(card, on(1), sq[2], 1, 0.04), light(card, on(8), sq[2], 1, 0.04),
     light(card, node(16, 0), sq[3], 1.2, 0.04), light(card, node(16, 8), sq[3], 1.2, 0.04),
     light(card, into, sq[2], 1.4, 0.04), light(card, low, sq[2], 1.4, 0.04),
-    pulse(card, [...up, ...on(1), ...into], sq[4], 3), pulse(card, [...down, ...on(8), ...low], sq[4], 3),
+    pulse(card, [...up, ...on(1), ...into], sq[4], 6), pulse(card, [...down, ...on(8), ...low], sq[4], 6),
     light(card, box(24, 0, 14, 10), sq[2], 1.5, 0.012),
     light(card, line(26, 2, 6), sq[4], 2, 0.05),
     light(card, line(26, 4, 10), sq[3], 2.2, 0.03), light(card, line(26, 5, 8), sq[3], 2.4, 0.03), light(card, line(26, 7, 9), sq[3], 2.6, 0.03),
@@ -67,9 +67,9 @@ function orbits(card, colors) {
   const out = [];
   for (let i = 0; i < 46; i++) {
     const [x, y, size] = [LEFT + next() * (WIDTH - 10), TOP + next() * (HEIGHT - 10), 4 + Math.round(next() * 4)];
-    out.push(card.rect(x, y, size, sq[i % 3 ? 0 : 1]), card.rect(x, y, size, sq[3], card.twinkle(next(), 4)));
+    out.push(card.rect(x, y, size, sq[i % 3 ? 0 : 1]), card.rect(x, y, size, sq[3], card.twinkle(next(), 8)));
   }
-  const rings = [[92, 32, 8, 15, sq[4], 0.1], [172, 50, 14, 20, sq[3], 0.55], [258, 66, 24, 13, sq[2], 0.8]];
+  const rings = [[92, 32, 16, 15, sq[4], 0.1], [172, 50, 26, 20, sq[3], 0.55], [258, 66, 40, 13, sq[2], 0.8]];
   rings.forEach(([rx, ry, seconds, size, fill, phase], n) => {
     const point = (t) => [Math.cos(t * 2 * Math.PI) * rx, Math.sin(t * 2 * Math.PI) * ry];
     const dots = Math.round((rx + ry) / 5);
@@ -86,7 +86,7 @@ function orbits(card, colors) {
   });
   const sun = [];
   for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) if ((c % 3 || r % 3)) sun.push([cx - 23 + c * 12, cy - 23 + r * 12]);
-  out.push(`<g class="${card.idle('sun', 3, '0%,100%{transform:scale(1)}50%{transform:scale(1.15)}', { timing: 'ease-in-out' })}">${card.squaresPath(sun, 10, sq[4])}</g>`);
+  out.push(`<g class="${card.idle('sun', 6, '0%,100%{transform:scale(1)}50%{transform:scale(1.08)}', { timing: 'ease-in-out' })}">${card.squaresPath(sun, 10, sq[4])}</g>`);
   return out.join('');
 }
 
@@ -109,13 +109,13 @@ function runner(card, colors) {
     const move = card.idle(name, seconds, `0%{transform:translateX(0)}100%{transform:translateX(-${+(cols * pitch).toFixed(1)}px)}`);
     return `<g class="${move}">${[...groups].map(([fill, points]) => card.squaresPath(points, size, fill)).join('')}</g>`;
   };
-  const stands = band([0, 1, 2, 3].map((r) => TOP + r * 15), 15, 12, [sq[0], sq[0], sq[1], sq[0], sq[2]].filter((v, i, a) => a.indexOf(v) === i), 24, 'stands');
-  const wind = band([TOP + 72, TOP + 96], 97, 7, [sq[2], sq[1]], 5, 'wind');
-  const track = band([TOP + 128, TOP + 141], 12, 9, [sq[2], sq[3]], 6, 'track');
+  const stands = band([0, 1, 2, 3].map((r) => TOP + r * 15), 15, 12, [sq[0], sq[0], sq[1], sq[0], sq[2]].filter((v, i, a) => a.indexOf(v) === i), 48, 'stands');
+  const wind = band([TOP + 72, TOP + 96], 97, 7, [sq[2], sq[1]], 10, 'wind');
+  const track = band([TOP + 128, TOP + 141], 12, 9, [sq[2], sq[3]], 12, 'track');
   const [x, y] = [LEFT + WIDTH / 2 - 45, TOP + 34];
   const frames = RUN.map((rows, n) => {
     const cells = rows.flatMap((row, r) => [...row].map((c, i) => c === '#' && [x + i * 9, y + r * 9]).filter(Boolean));
-    const show = card.idle(`step${n}`, 0.5, n ? '0%,49%{opacity:0}50%,100%{opacity:1}' : '0%,49%{opacity:1}50%,100%{opacity:0}');
+    const show = card.idle(`step${n}`, 0.9, n ? '0%,49%{opacity:0}50%,100%{opacity:1}' : '0%,49%{opacity:1}50%,100%{opacity:0}');
     return `<g class="${n ? 'ghost ' : ''}${show}">${card.squaresPath(cells, 9.4, colors.card)}${card.squaresPath(cells, 8, sq[4])}</g>`;
   });
   card.defs.push(`<clipPath id="field"><rect x="${LEFT}" y="${TOP}" width="${WIDTH}" height="${HEIGHT}" rx="4"/></clipPath>`);

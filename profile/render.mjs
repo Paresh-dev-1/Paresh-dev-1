@@ -33,6 +33,7 @@ const accent = (colors, mode) => colors.squares[mode === 'light' ? 3 : 4];
 
 function header(colors, mode) {
   const card = new Card({ name: 'header', width: FULL, height: 420, loop: 14, build: 3.6, colors, title: `${config.fullName}. ${config.role}. ${config.location}. ${config.summary}` });
+  card.edgeLight = true;
   const sq = colors.squares;
   const next = random(config.name);
 
@@ -102,7 +103,7 @@ function header(colors, mode) {
 function stats(colors, mode) {
   const statList = [['Commits', data.commits], ['PRs', data.pullRequests], ['Issues', data.issues], ['Stars', data.stars], ['Repos', data.repos]];
   const card = new Card({
-    name: 'stats', width: HALF, height: 380, loop: 11, build: 2.8, colors,
+    name: 'stats', width: HALF, height: 380, loop: 14, build: 2.8, colors,
     title: `GitHub stats: ${statList.map(([label, n]) => `${label} ${n.toLocaleString('en-US')}`).join(', ')}. Tower heights use a log scale.`,
   });
   card.add(card.text(32, 52, 'All-time stats', { size: 24, weight: 700 }), card.text(248, 52, 'log scale', { size: 17, fill: colors.secondary }));
@@ -133,7 +134,7 @@ function languageCard(colors) {
   const languages = languageSquares(data.languages);
   const sq = colors.squares;
   const card = new Card({
-    name: 'languages', width: HALF, height: 380, loop: 12, build: 3.2, colors,
+    name: 'languages', width: HALF, height: 380, loop: 14, build: 3.2, colors,
     title: languages.length ? `Languages: ${languages.map((l) => `${l.name} ${l.squares}%`).join(', ')}` : 'Languages: no public code yet',
   });
   card.add(card.text(32, 52, 'Languages', { size: 24, weight: 700 }));
@@ -229,14 +230,14 @@ function streakCard(colors, mode) {
 const linkName = (n) => `link-${n + 1}`;
 
 function link(item, n, colors) {
-  const card = new Card({ name: linkName(n), width: 300, height: 88, loop: 10, build: 1.2, colors, title: item.label });
+  const card = new Card({ name: linkName(n), width: 300, height: 88, loop: 14, build: 1.2, colors, title: item.label });
   const label = fit(item.label, 24, 150, 16);
   card.add(
     card.rect(18, 18, 52, colors.squares[0], '', 9),
-    `<g class="${card.anim('flip', 0.1 + n * 0.12)}"><g class="${card.idle('sway', 3, '0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}', { timing: 'ease-in-out', delay: n * 0.4 })}">${logo(item.icon, 28, 28, 32, colors)}</g></g>`,
+    logo(item.icon, 28, 28, 32, colors),
     card.text(86, 52, label.text, { size: label.size, weight: 700 }),
   );
-  for (let i = 0; i < 3; i++) card.add(card.rect(266, 21 + i * 17, 13, colors.squares[0]), card.rect(266, 21 + i * 17, 13, colors.squares[i + 2], card.twinkle(n * 0.1 + i * 0.12, 2.4)));
+  for (let i = 0; i < 3; i++) card.add(card.rect(266, 21 + i * 17, 13, colors.squares[0]), card.rect(266, 21 + i * 17, 13, colors.squares[i + 2], card.twinkle(n * 0.1 + i * 0.12, 6)));
   return card;
 }
 
@@ -246,7 +247,7 @@ function experience(colors, mode) {
   const first = 120;
   const gap = 112;
   const card = new Card({
-    name: 'experience', width: FULL, height: first + gap * config.about.length - 12, loop: 13, build: 2.8, colors,
+    name: 'experience', width: FULL, height: first + gap * config.about.length - 12, loop: 14, build: 2.8, colors,
     title: `Experience. ${config.about.map((e) => `${e.date}: ${e.title}, ${e.place}. ${e.detail}`).join(' ')}`,
   });
   const green = accent(colors, mode);
@@ -258,19 +259,18 @@ function experience(colors, mode) {
     for (let i = 0; i < 7; i++) {
       if (n === config.about.length - 1 && i > 4) break;
       const spot = [50, y + 20 + i * 12.6, 8];
-      card.add(card.rect(...spot, colors.squares[mode === 'light' ? 1 : 2], card.anim('pop', start + 0.2 + i * 0.07)), card.rect(...spot, colors.squares[4], card.twinkle((n * 7 + i) / squares, 5)));
+      card.add(card.rect(...spot, colors.squares[mode === 'light' ? 1 : 2], card.anim('pop', start + 0.2 + i * 0.07)), card.rect(...spot, colors.squares[4], card.twinkle((n * 7 + i) / squares, 8)));
     }
-    if (n === 0) card.add(`<rect class="ghost ${card.idle('ping', 2, '0%{opacity:.7;transform:scale(1)}80%,100%{opacity:0;transform:scale(2.3)}', { timing: 'ease-out' })}" x="42" y="${y - 14}" width="24" height="24" rx="5" fill="${green}"/>`);
+    if (n === 0) card.add(`<rect class="ghost ${card.idle('ping', 4, '0%{opacity:.7;transform:scale(1)}80%,100%{opacity:0;transform:scale(2.3)}', { timing: 'ease-out' })}" x="42" y="${y - 14}" width="24" height="24" rx="5" fill="${green}"/>`);
     card.add(card.rect(42, y - 14, 24, green, card.anim('pop', start)));
-    const show = card.anim('rise', start + 0.1);
     const place = fit(entry.place, 21, 460, 15);
     const title = fit(entry.title, 25, FULL - 96 - 40 - 250 - textWidth(place.text, place.size) - 50, 17);
     const after = 96 + textWidth(title.text, title.size) + 18;
     const detail = fit(entry.detail, 21, FULL - 136, 17);
     card.add(
-      `<g class="${show}">`, card.text(96, y + 6, title.text, { size: title.size, weight: 700 }), card.text(after, y + 6, place.text, { size: place.size, fill: mode === 'light' ? colors.squares[4] : green }), '</g>',
-      card.text(FULL - 40, y + 6, entry.date, { size: 19, fill: colors.secondary, anchor: 'end', cls: card.anim('fade', start + 0.35) }),
-      card.text(96, y + 42, detail.text, { size: detail.size, fill: colors.secondary, cls: card.anim('rise', start + 0.3) }),
+      card.text(96, y + 6, title.text, { size: title.size, weight: 700 }), card.text(after, y + 6, place.text, { size: place.size, fill: mode === 'light' ? colors.squares[4] : green }),
+      card.text(FULL - 40, y + 6, entry.date, { size: 19, fill: colors.secondary, anchor: 'end' }),
+      card.text(96, y + 42, detail.text, { size: detail.size, fill: colors.secondary }),
     );
   });
   return card;
@@ -283,7 +283,7 @@ function chip(card, x, y, item, phase, colors, { height = 46, size = 19 } = {}) 
   const width = +(textWidth(item.name, size) + 28 + (mark ? mark + 10 : 0)).toFixed(1);
   const box = (extra) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="8" ${extra}/>`;
   const svg = box(item.icon ? `fill="${colors.squares[0]}"` : `fill="none" stroke="${colors.border}" stroke-width="2"`)
-    + box(`class="${card.twinkle(phase, 6)}" fill="none" stroke="${colors.squares[3]}" stroke-width="2.5"`)
+    + (phase === null ? '' : box(`class="${card.twinkle(phase, 14)}" fill="none" stroke="${colors.squares[3]}" stroke-width="2"`))
     + (mark ? logo(item.icon, x + 14, y + (height - mark) / 2, mark, colors) : '')
     + card.text(x + 14 + (mark ? mark + 10 : 0), y + height / 2 + size * 0.35, item.name, { size });
   return { svg, width };
@@ -305,7 +305,7 @@ function stack(colors, mode) {
     ...['l', 'r'].map((side) => `<linearGradient id="${side}" x1="${side === 'l' ? 0 : 1}" x2="${side === 'l' ? 1 : 0}"><stop stop-color="${colors.card}"/><stop offset="1" stop-color="${colors.card}" stop-opacity="0"/></linearGradient>`),
     ...tools.map((t, i) => `<g id="t${i}"><rect width="80" height="80" rx="12" fill="${colors.squares[0]}"/>${logo(t.icon, 20, 20, 40, colors)}</g>`));
   const tiles = Array.from({ length: tools.length + enough }, (_, i) => `<use href="#t${i % tools.length}" x="${i * pitch}" y="84"/>`).join('');
-  card.add(`<g clip-path="url(#belt)"><g class="${card.idle('belt', Math.round(tools.length * 1.4), `0%{transform:translateX(0)}100%{transform:translateX(-${belt}px)}`)}">${tiles}</g></g>`,
+  card.add(`<g clip-path="url(#belt)"><g class="${card.idle('belt', Math.round(tools.length * 2.6), `0%{transform:translateX(0)}100%{transform:translateX(-${belt}px)}`)}">${tiles}</g></g>`,
     `<rect x="2" y="84" width="150" height="80" fill="url(#l)"/><rect x="${FULL - 152}" y="84" width="150" height="80" fill="url(#r)"/>`);
 
   // Every skill, in the groups from the resume.
@@ -313,13 +313,12 @@ function stack(colors, mode) {
   let y = 196;
   let n = 0;
   for (const { group, items } of config.stack) {
-    const at = () => 0.1 + (n / total) * 3.2;
-    card.add(card.rect(40, y + 15, 16, accent(colors, mode), card.anim('pop', at())), card.text(68, y + 30, group, { size: 20, weight: 700, cls: card.anim('fade', at()) }));
+    card.add(card.rect(40, y + 15, 16, accent(colors, mode)), card.text(68, y + 30, group, { size: 20, weight: 700 }));
     let x = 262;
     for (const item of [...items.filter((i) => i.icon), ...items.filter((i) => !i.icon)]) {
       const width = textWidth(item.name, 19) + 28 + (item.icon ? 34 : 0);
       if (x > 262 && x + width > FULL - 40) { x = 262; y += 56; }
-      card.add(`<g class="${card.anim('pop', at())}">${chip(card, +x.toFixed(1), y, item, n / total, colors).svg}</g>`);
+      card.add(chip(card, +x.toFixed(1), y, item, n / total, colors).svg);
       x += width + 10;
       n++;
     }
@@ -332,14 +331,14 @@ function stack(colors, mode) {
 // ---------------------------------------------------------------- 8. Section headings and projects
 
 function heading(name, title, colors) {
-  const card = new Card({ name, width: FULL, height: 88, loop: 12, build: 1.6, colors, title });
+  const card = new Card({ name, width: FULL, height: 88, loop: 14, build: 1.6, colors, title });
   card.add(card.text(40, 54, title, { size: 28, weight: 700 }));
   const start = 40 + textWidth(title, 28) + 40;
   const count = Math.floor((FULL - 40 - start) / 24);
   for (let i = 0; i < count; i++) {
     const x = FULL - 36 - (count - i) * 24;
     card.add(card.rect(x, 34, 20, colors.squares[0]));
-    ['1', '2', '3', '4'].forEach((level) => { if (i % 4 === level - 1) card.add(card.rect(x, 34, 20, colors.squares[level], card.twinkle(i / count, 4))); });
+    ['1', '2', '3', '4'].forEach((level) => { if (i % 4 === level - 1) card.add(card.rect(x, 34, 20, colors.squares[level], card.twinkle(i / count, 9))); });
   }
   return card;
 }
@@ -350,7 +349,7 @@ iconFor.set('MCP', 'modelcontextprotocol');
 
 function project(item, n, colors, mode) {
   const card = new Card({
-    name: projectName(n), width: HALF, height: 404, loop: 12, build: 3, colors,
+    name: projectName(n), width: HALF, height: 404, loop: 14, build: 3, colors,
     title: `${item.name}: ${item.description} Built with ${item.tags.join(', ')}.`,
   });
   card.add((scenes[item.scene] ?? scenes.pages)(card, colors, mode));
@@ -360,14 +359,14 @@ function project(item, n, colors, mode) {
     // A pixel arrow: this card opens something.
     const arrow = ['11111', '00011', '00101', '01001', '10000'];
     const bits = arrow.flatMap((row, y) => [...row].map((on, x) => on === '1' && [556 + x * 8, 204 + y * 8])).filter(Boolean);
-    card.add(`<g class="${card.idle('nudge', 1.6, '0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-5px)}', { timing: 'ease-in-out' })}">${card.squaresPath(bits, 7, accent(colors, mode))}</g>`);
+    card.add(`<g class="${card.idle('nudge', 4, '0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}', { timing: 'ease-in-out' })}">${card.squaresPath(bits, 7, accent(colors, mode))}</g>`);
   }
-  wrap(item.description, 20, HALF - 64, 3).forEach((line, i) => card.add(card.text(32, 264 + i * 28, line, { size: 20, fill: colors.secondary, cls: card.anim('rise', 0.4 + i * 0.18) })));
+  wrap(item.description, 20, HALF - 64, 3).forEach((line, i) => card.add(card.text(32, 264 + i * 28, line, { size: 20, fill: colors.secondary })));
   let x = 32;
-  item.tags.forEach((tag, i) => {
-    const made = chip(card, +x.toFixed(1), 344, { name: tag, icon: iconFor.get(tag) }, i / item.tags.length, colors, { height: 40, size: 17 });
+  item.tags.forEach((tag) => {
+    const made = chip(card, +x.toFixed(1), 344, { name: tag, icon: iconFor.get(tag) }, null, colors, { height: 40, size: 17 });
     if (x + made.width > HALF - 24) return;
-    card.add(`<g class="${card.anim('pop', 1 + i * 0.22)}">${made.svg}</g>`);
+    card.add(made.svg);
     x += made.width + 8;
   });
   return card;
@@ -376,7 +375,7 @@ function project(item, n, colors, mode) {
 // ---------------------------------------------------------------- 9. Footer
 
 function footer(colors, mode) {
-  const card = new Card({ name: 'footer', width: FULL, height: 168, loop: 12, build: 3.4, colors, title: 'git push origin main. Everything up-to-date' });
+  const card = new Card({ name: 'footer', width: FULL, height: 168, loop: 14, build: 3.4, colors, title: 'git push origin main. Everything up-to-date' });
   card.add(card.text(40, 52, '$', { size: 23, fill: colors.secondary }));
   [...'git push origin main'].forEach((letter, i) => {
     if (letter !== ' ') card.add(card.text(68 + i * 13.8, 52, letter, { size: 23, weight: 700, cls: card.anim('fade', 0.05 + i * 0.04, { duration: 0.04 }) }));

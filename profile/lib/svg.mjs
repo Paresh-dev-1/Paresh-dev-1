@@ -150,9 +150,9 @@ export class Card {
   }
 
   async render() {
-    // A light that runs around the edge of every card.
-    const trace = this.idle('trace', this.width > 400 ? 9 : 5, '0%{opacity:1;stroke-dashoffset:100}100%{opacity:1;stroke-dashoffset:0}');
-    const edge = `<rect class="ghost ${trace}" x="1.5" y="1.5" width="${this.width - 3}" height="${this.height - 3}" rx="13.5" fill="none" stroke="${this.squares[3]}" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"/>`;
+    // A slow light around the edge, for the one card that asks for it.
+    const trace = this.edgeLight && this.idle('trace', 16, '0%{opacity:1;stroke-dashoffset:100}100%{opacity:1;stroke-dashoffset:0}');
+    const edge = !trace ? '' : `<rect class="ghost ${trace}" x="1.5" y="1.5" width="${this.width - 3}" height="${this.height - 3}" rx="13.5" fill="none" stroke="${this.squares[3]}" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"/>`;
     const fonts = [];
     for (const weight of [400, 700]) if (this.letters[weight]) fonts.push(await fontFace(weight, this.letters[weight]));
     const moving = [...this.keyframes].map(([key, frames]) => `@keyframes ${key}{${frames}}.${key}{animation-name:${key}}`).join('');
