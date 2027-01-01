@@ -1,0 +1,86 @@
+{
+  "username": "Paresh-dev-1",
+  "name": "PARESH",
+  "fullName": "Paresh Patil",
+  "role": "AI full stack developer who builds RAG and agent apps",
+  "location": "Pune, India",
+  "photo": {
+    "file": "profile/photo.jpg",
+    "crop": { "x": 200, "y": 24, "size": 126 },
+    "outline": [
+      [230, 70], [230, 58], [234, 48], [243, 40], [255, 37], [270, 38], [282, 43], [291, 53], [296, 64],
+      [297, 78], [301, 83], [300, 92], [296, 101], [291, 104], [293, 115], [294, 123], [308, 128], [330, 138],
+      [330, 150], [222, 150], [231, 145], [243, 141], [247, 127], [238, 118], [232, 107], [229, 95], [229, 83]
+    ]
+  },
+  "about": [
+    { "message": "Build an AI knowledge base at Waybeyond.tech", "date": "today" },
+    { "message": "Explore RAG pipelines, LLM integration and AI assistants", "date": "this week" },
+    { "message": "Ship features for an Athlete Management System", "date": "2026" },
+    { "message": "Start freelancing as a full stack developer", "date": "Jun 2025" }
+  ],
+  "stack": [
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Express", "icon": "express" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Qdrant", "icon": "qdrant" },
+    { "name": "LangChain", "icon": "langchain" },
+    { "name": "LangGraph", "icon": "langgraph" },
+    { "name": "OpenAI API", "icon": "openai" },
+    { "name": "Claude API", "icon": "claude" },
+    { "name": "MCP", "icon": "modelcontextprotocol" },
+    { "name": "Docker", "icon": "docker" }
+  ],
+  "projects": [
+    {
+      "name": "AutoWiki AI",
+      "link": "",
+      "description": "Agentic app that analyses GitHub repositories and writes their documentation.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "MCP", "Multi-agent"]
+    },
+    {
+      "name": "EnablerAI",
+      "link": "",
+      "description": "AI research assistant that answers questions across documents and cites its sources.",
+      "language": "JavaScript",
+      "tags": ["Next.js", "Qdrant", "Hybrid RAG"]
+    },
+    {
+      "name": "VenkateshAastro",
+      "link": "https://venkateshaastro.com",
+      "description": "Full-stack astrology web app with an admin dashboard and JWT authentication.",
+      "language": "JavaScript",
+      "tags": ["React", "Express", "PostgreSQL"]
+    },
+    {
+      "name": "Athlete Management System",
+      "link": "https://www.linkedin.com/posts/waybeyondtech_waybeyond-ams-teamappreciation-activity-7445832880724803584-ems2",
+      "description": "Sports platform I contribute to as a developer at Waybeyond.tech.",
+      "language": "JavaScript",
+      "tags": ["Next.js", "Express", "MongoDB"]
+    }
+  ],
+  "links": [
+    { "label": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/paresh_.11" },
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/Paresh-dev-1" },
+    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/pareshpatil11/" },
+    { "label": "Email", "icon": "email", "url": "mailto:pareshpatil.rcpit@gmail.com" }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}

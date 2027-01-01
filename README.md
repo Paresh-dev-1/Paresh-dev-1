@@ -1,107 +1,47 @@
-```text
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-░░████████░░░░░░██████░░░░████████░░░░██████████░░░░████████░░██░░░░░░██░░
-░░██░░░░░░██░░██░░░░░░██░░██░░░░░░██░░██░░░░░░░░░░██░░░░░░░░░░██░░░░░░██░░
-░░██░░░░░░██░░██░░░░░░██░░██░░░░░░██░░██░░░░░░░░░░██░░░░░░░░░░██░░░░░░██░░
-░░████████░░░░██████████░░████████░░░░████████░░░░░░██████░░░░██████████░░
-░░██░░░░░░░░░░██░░░░░░██░░██░░██░░░░░░██░░░░░░░░░░░░░░░░░░██░░██░░░░░░██░░
-░░██░░░░░░░░░░██░░░░░░██░░██░░░░██░░░░██░░░░░░░░░░░░░░░░░░██░░██░░░░░░██░░
-░░██░░░░░░░░░░██░░░░░░██░░██░░░░░░██░░██████████░░████████░░░░██░░░░░░██░░
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-```
+<!-- Written by profile/render.mjs. Edit profile/config.json instead of this file. -->
 
-# Paresh Patil
-
-**AI full stack developer who builds RAG and agent apps**<br>
-Pune, India
-
-## About
-
-```text
-$ git log --graph
-* 0a36425 (HEAD -> main) Build an AI knowledge base at Waybeyond.tech  today
-* b39f88a Explore RAG pipelines, LLM integration and AI assistants     this week
-* 2467268 Ship features for an Athlete Management System               2026
-* 771a3e9 Start freelancing as a full stack developer                  Jun 2025
-```
-
-## Stack
-
-<p>
-  <img src="https://img.shields.io/badge/JavaScript-9A0B10?style=flat-square&amp;logo=javascript&amp;logoColor=white" alt="JavaScript">
-  <img src="https://img.shields.io/badge/TypeScript-9A0B10?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/React-9A0B10?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React">
-  <img src="https://img.shields.io/badge/Next.js-9A0B10?style=flat-square&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js">
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-9A0B10?style=flat-square&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS">
-  <img src="https://img.shields.io/badge/Node.js-9A0B10?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/Express-9A0B10?style=flat-square&amp;logo=express&amp;logoColor=white" alt="Express">
-  <img src="https://img.shields.io/badge/MongoDB-9A0B10?style=flat-square&amp;logo=mongodb&amp;logoColor=white" alt="MongoDB">
-  <img src="https://img.shields.io/badge/PostgreSQL-9A0B10?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Qdrant-9A0B10?style=flat-square&amp;logo=qdrant&amp;logoColor=white" alt="Qdrant">
-  <img src="https://img.shields.io/badge/LangChain-9A0B10?style=flat-square&amp;logo=langchain&amp;logoColor=white" alt="LangChain">
-  <img src="https://img.shields.io/badge/LangGraph-9A0B10?style=flat-square&amp;logo=langgraph&amp;logoColor=white" alt="LangGraph">
-  <img src="https://img.shields.io/badge/OpenAI%20API-9A0B10?style=flat-square" alt="OpenAI API">
-  <img src="https://img.shields.io/badge/Claude%20API-9A0B10?style=flat-square&amp;logo=claude&amp;logoColor=white" alt="Claude API">
-  <img src="https://img.shields.io/badge/MCP-9A0B10?style=flat-square&amp;logo=modelcontextprotocol&amp;logoColor=white" alt="MCP">
-  <img src="https://img.shields.io/badge/Docker-9A0B10?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Docker">
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg"><img src="./profile/cards/header-light.svg" width="100%" alt="Paresh Patil. AI full stack developer who builds RAG and agent apps. Pune, India"></picture>
 </p>
 
-## Projects
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### AutoWiki AI
-
-Agentic app that analyses GitHub repositories and writes their documentation.
-
-`Next.js` `MCP` `Multi-agent`
-
-</td>
-<td width="50%" valign="top">
-
-### EnablerAI
-
-AI research assistant that answers questions across documents and cites its sources.
-
-`Next.js` `Qdrant` `Hybrid RAG`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### [VenkateshAastro](https://venkateshaastro.com)
-
-Full-stack astrology web app with an admin dashboard and JWT authentication.
-
-`React` `Express` `PostgreSQL`
-
-</td>
-<td width="50%" valign="top">
-
-### [Athlete Management System](https://www.linkedin.com/posts/waybeyondtech_waybeyond-ams-teamappreciation-activity-7445832880724803584-ems2)
-
-Sports platform I contribute to as a developer at Waybeyond.tech.
-
-`Next.js` `Express` `MongoDB`
-
-</td>
-</tr>
-</table>
-
-## Links
-
-<p>
-  <a href="https://www.instagram.com/paresh_.11"><img src="https://img.shields.io/badge/Instagram-E1141A?style=flat-square&amp;logo=instagram&amp;logoColor=white" alt="Instagram"></a>
-  <a href="https://github.com/Paresh-dev-1"><img src="https://img.shields.io/badge/GitHub-E1141A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub"></a>
-  <a href="https://www.linkedin.com/in/pareshpatil11/"><img src="https://img.shields.io/badge/LinkedIn-E1141A?style=flat-square" alt="LinkedIn"></a>
-  <a href="mailto:pareshpatil.rcpit@gmail.com"><img src="https://img.shields.io/badge/Email-E1141A?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Email"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg"><img src="./profile/cards/about-light.svg" width="100%" alt="About, as a git log. Build an AI knowledge base at Waybeyond.tech (today). Explore RAG pipelines, LLM integration and AI assistants (this week). Ship features for an Athlete Management System (2026). Start freelancing as a full stack developer (Jun 2025)"></picture>
 </p>
 
-```text
-$ git push origin main
-████████████████████████████████████████████████ 100%
-Everything up-to-date
-```
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stack-light.svg"><img src="./profile/cards/stack-light.svg" width="100%" alt="Stack: JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Express, MongoDB, PostgreSQL, Qdrant, LangChain, LangGraph, OpenAI API, Claude API, MCP, Docker"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-light.svg" width="49%" alt="GitHub stats (sample data): Commits 640, PRs 48, Issues 17, Stars 32, Repos 24. Tower heights use a log scale."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-light.svg" width="49%" alt="Languages (sample data): JavaScript 46%, TypeScript 28%, CSS 12%, HTML 8%, Python 4%, Other 2%"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-light.svg" width="100%" alt="Contributions in the last year (sample data): 827 contributions, 28 Dec 2025 - 31 Dec 2026. 2 days current streak, 29 Dec - 30 Dec 2026. 31 days longest streak, 10 Aug - 9 Sep 2026"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-light.svg"><img src="./profile/cards/projects-light.svg" width="100%" alt="Projects"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg"><img src="./profile/cards/project-1-light.svg" width="49%" alt="AutoWiki AI: Agentic app that analyses GitHub repositories and writes their documentation. TypeScript. Next.js, MCP, Multi-agent"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg"><img src="./profile/cards/project-2-light.svg" width="49%" alt="EnablerAI: AI research assistant that answers questions across documents and cites its sources. JavaScript. Next.js, Qdrant, Hybrid RAG"></picture>
+</p>
+
+<p align="center">
+  <a href="https://venkateshaastro.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg"><img src="./profile/cards/project-3-light.svg" width="49%" alt="VenkateshAastro: Full-stack astrology web app with an admin dashboard and JWT authentication. JavaScript. React, Express, PostgreSQL"></picture></a>
+  <a href="https://www.linkedin.com/posts/waybeyondtech_waybeyond-ams-teamappreciation-activity-7445832880724803584-ems2"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-4-light.svg"><img src="./profile/cards/project-4-light.svg" width="49%" alt="Athlete Management System: Sports platform I contribute to as a developer at Waybeyond.tech. JavaScript. Next.js, Express, MongoDB"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://www.instagram.com/paresh_.11"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-1-light.svg"><img src="./profile/cards/link-1-light.svg" width="23%" alt="Instagram"></picture></a>
+  <a href="https://github.com/Paresh-dev-1"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg"><img src="./profile/cards/link-2-light.svg" width="23%" alt="GitHub"></picture></a>
+  <a href="https://www.linkedin.com/in/pareshpatil11/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-3-light.svg"><img src="./profile/cards/link-3-light.svg" width="23%" alt="LinkedIn"></picture></a>
+  <a href="mailto:pareshpatil.rcpit@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-4-light.svg"><img src="./profile/cards/link-4-light.svg" width="23%" alt="Email"></picture></a>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light.svg"><img src="./profile/cards/footer-light.svg" width="100%" alt="git push origin main. Everything up-to-date"></picture>
+</p>
