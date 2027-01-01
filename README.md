@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-light.svg" width="49%" alt="GitHub stats (sample data): Commits 640, PRs 48, Issues 17, Stars 32, Repos 24. Tower heights use a log scale."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-light.svg" width="49%" alt="Languages (sample data): JavaScript 46%, TypeScript 28%, CSS 12%, HTML 8%, Python 4%, Other 2%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-light.svg" width="49%" alt="GitHub stats: Commits 5, PRs 0, Issues 0, Stars 0, Repos 1. Tower heights use a log scale."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 100%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-light.svg" width="100%" alt="Contributions in the last year (sample data): 827 contributions, 28 Dec 2025 - 31 Dec 2026. 2 days current streak, 29 Dec - 30 Dec 2026. 31 days longest streak, 10 Aug - 9 Sep 2026"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-light.svg" width="100%" alt="Contributions in the last year: 5 contributions, 28 Dec 2025 - 1 Jan 2027. 0 days current streak. 1 day longest streak, 8 Dec 2026"></picture>
 </p>
 
 <p align="center">
