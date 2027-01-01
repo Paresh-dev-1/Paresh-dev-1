@@ -16,8 +16,8 @@ await Promise.all(files.map(async (file) => {
     await sharp(Buffer.from(svg)).raw().toBuffer(); // parses the XML and draws it
   } catch (error) { fail(`not a valid SVG (${error.message})`); }
   if (/<script|<foreignObject|\son\w+=/i.test(svg)) fail('contains a script, event handler or foreignObject');
-  if (/NaN|undefined|Infinity/.test(svg.replace(/base64,[^)]*/g, ''))) fail('contains a broken number');
-  const outside = [...svg.matchAll(/(?:href|src)\s*=\s*"([^"#][^"]*)"|url\((?!#|data:)([^)]*)\)|@import/g)];
+  if (/NaN|undefined|Infinity/.test(svg.replace(/base64,[^)"]*/g, ''))) fail('contains a broken number');
+  const outside = [...svg.matchAll(/(?:href|src)\s*=\s*"(?!#|data:image\/)([^"]+)"|url\((?!#|data:)([^)]*)\)|@import/g)];
   if (outside.length) fail(`loads an outside file: ${outside[0][0]}`);
   if (/<text/.test(svg) && !svg.includes('data:font/woff2;base64,')) fail('has text but no embedded font');
   const twin = file.endsWith('-light.svg') ? file.replace('-light.svg', '-dark.svg') : file.replace('-dark.svg', '-light.svg');

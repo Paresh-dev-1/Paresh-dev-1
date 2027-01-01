@@ -113,28 +113,28 @@
   "projects": [
     {
       "name": "EnablerAI",
-      "scene": "answers",
+      "image": "images/enabler-ai.jpg",
       "link": "",
       "description": "AI research assistant for multi-document Q&A, with Hybrid RAG, reranking, source citations and real-time answer streaming.",
       "tags": ["Next.js", "Node.js", "Qdrant", "RAG"]
     },
     {
       "name": "AutoWiki AI",
-      "scene": "pages",
+      "image": "images/autowiki-ai.jpg",
       "link": "",
       "description": "Agentic app that analyses GitHub repositories and writes their documentation, with semantic code search and multi-agent workflows.",
       "tags": ["Next.js", "TypeScript", "RAG", "MCP"]
     },
     {
       "name": "VenkateshAastro",
-      "scene": "orbits",
+      "image": "images/venkatesh-astro.jpg",
       "link": "https://venkateshaastro.com",
       "description": "Full-stack astrology web application with an interactive admin dashboard and JWT-based authentication.",
       "tags": ["React.js", "Express.js", "PostgreSQL"]
     },
     {
       "name": "Athlete Management System",
-      "scene": "runner",
+      "image": "images/athlete-management.jpg",
       "link": "https://www.linkedin.com/posts/waybeyondtech_waybeyond-ams-teamappreciation-activity-7445832880724803584-ems2",
       "description": "Sports platform I contribute to as an Associate Software Developer at Waybeyond.tech.",
       "tags": ["Next.js", "Express.js", "MongoDB"]

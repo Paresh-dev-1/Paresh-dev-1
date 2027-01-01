@@ -3,9 +3,9 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { logo } from './lib/icons.mjs';
-import { scenes } from './lib/scenes.mjs';
 import { pixelWord } from './lib/pixelfont.mjs';
 import { compact, dateRange, languageSquares, streaks, towerHeight, weekday } from './lib/stats.mjs';
+import sharp from 'sharp';
 import { Card, esc, fit, mix, textWidth, wrap } from './lib/svg.mjs';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
@@ -15,6 +15,7 @@ const HALF = 630;
 
 const config = JSON.parse(await readFile('profile/config.json', 'utf8'));
 const data = await loadData();
+const pictures = new Map(await Promise.all(config.projects.map(async ({ image }) => [image, await picture(image)])));
 
 /** Only real numbers: with nothing fetched, the cards that need data are left as they are. */
 async function loadData() {
@@ -22,6 +23,14 @@ async function loadData() {
   if (!existsSync(file)) return null;
   const saved = JSON.parse(await readFile(file, 'utf8'));
   return saved.username?.toLowerCase() === config.username.toLowerCase() ? saved : null;
+}
+
+/** GitHub shows cards without any other files, so a project's picture is stored inside its card. */
+async function picture(image) {
+  const file = `profile/${image}`;
+  if (!image || !existsSync(file)) throw new Error(`profile/config.json: every project needs an "image" in the profile folder (${image ?? 'none given'})`);
+  const jpeg = await sharp(file).resize(1252, 516, { fit: 'cover' }).jpeg({ quality: 80, mozjpeg: true }).toBuffer();
+  return `data:image/jpeg;base64,${jpeg.toString('base64')}`;
 }
 
 const accent = (colors, mode) => colors.squares[mode === 'light' ? 3 : 4];
@@ -321,22 +330,24 @@ iconFor.set('MCP', 'modelcontextprotocol');
 
 function project(item, n, colors, mode) {
   const card = new Card({
-    name: projectName(n), width: HALF, height: 404, loop: 14, build: 3, colors,
+    name: projectName(n), width: HALF, height: 480, loop: 14, build: 3, colors,
     title: `${item.name}: ${item.description} Built with ${item.tags.join(', ')}.`,
   });
-  card.add((scenes[item.scene] ?? scenes.pages)(card, colors, mode));
+  card.defs.push('<clipPath id="top"><path d="M2 260V15A13 13 0 0 1 15 2H615A13 13 0 0 1 628 15V260Z"/></clipPath>');
+  const zoom = card.idle('zoom', 14, '0%,100%{transform:scale(1)}50%{transform:scale(1.05)}', { timing: 'ease-in-out' });
+  card.add(`<g clip-path="url(#top)"><image class="${zoom}" x="2" y="2" width="626" height="258" preserveAspectRatio="xMidYMid slice" href="${pictures.get(item.image)}"/></g>`);
   const name = fit(item.name, 28, HALF - 64 - (item.link ? 70 : 0), 20);
-  card.add(card.text(32, 228, name.text, { size: name.size, weight: 700 }));
+  card.add(card.text(32, 306, name.text, { size: name.size, weight: 700 }));
   if (item.link) {
     // A pixel arrow: this card opens something.
     const arrow = ['11111', '00011', '00101', '01001', '10000'];
-    const bits = arrow.flatMap((row, y) => [...row].map((on, x) => on === '1' && [556 + x * 8, 204 + y * 8])).filter(Boolean);
+    const bits = arrow.flatMap((row, y) => [...row].map((on, x) => on === '1' && [556 + x * 8, 282 + y * 8])).filter(Boolean);
     card.add(`<g class="${card.idle('nudge', 4, '0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}', { timing: 'ease-in-out' })}">${card.squaresPath(bits, 7, accent(colors, mode))}</g>`);
   }
-  wrap(item.description, 20, HALF - 64, 3).forEach((line, i) => card.add(card.text(32, 264 + i * 28, line, { size: 20, fill: colors.secondary })));
+  wrap(item.description, 20, HALF - 64, 3).forEach((line, i) => card.add(card.text(32, 342 + i * 28, line, { size: 20, fill: colors.secondary })));
   let x = 32;
   item.tags.forEach((tag) => {
-    const made = chip(card, +x.toFixed(1), 344, { name: tag, icon: iconFor.get(tag) }, null, colors, { height: 40, size: 17 });
+    const made = chip(card, +x.toFixed(1), 420, { name: tag, icon: iconFor.get(tag) }, null, colors, { height: 40, size: 17 });
     if (x + made.width > HALF - 24) return;
     card.add(made.svg);
     x += made.width + 8;
