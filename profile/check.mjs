@@ -22,10 +22,9 @@ await Promise.all(files.map(async (file) => {
   if (/<text/.test(svg) && !svg.includes('data:font/woff2;base64,')) fail('has text but no embedded font');
   const twin = file.endsWith('-light.svg') ? file.replace('-light.svg', '-dark.svg') : file.replace('-dark.svg', '-light.svg');
   if (!files.includes(twin)) fail(`has no ${twin}`);
-  if (file.startsWith('icons/')) return;
   if (!svg.includes('prefers-reduced-motion:reduce')) fail('has no reduced-motion rule');
-  const used = new Set([...svg.matchAll(/class="(?:ghost )?a (\w+)"/g)].map((m) => m[1]));
-  for (const key of used) if (!svg.includes(`@keyframes ${key}{`)) fail(`animation ${key} has no keyframes`);
+  const used = new Set([...svg.matchAll(/class="(?:ghost )?[ai] ([\w-]+)"/g)].map((m) => m[1]));
+  for (const key of used) if (!svg.includes(`.${key}{animation`)) fail(`animation ${key} has no keyframes`);
   const loop = Number(svg.match(/animation-duration:(\d+)s/)?.[1]);
   if (!(loop >= 10 && loop <= 14)) fail(`loops every ${loop}s instead of 10 to 14s`);
 }));

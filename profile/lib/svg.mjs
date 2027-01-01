@@ -20,6 +20,20 @@ export function fit(text, size, width, min = 17) {
   return { text: `${[...text].slice(0, Math.floor(width / (min * 0.6)) - 1).join('').trimEnd()}…`, size: min };
 }
 
+export function wrap(text, size, width, maxLines) {
+  const limit = Math.floor(width / (size * 0.6));
+  const lines = [''];
+  for (const word of text.split(/\s+/)) {
+    const line = lines.at(-1);
+    if (!line) lines[lines.length - 1] = word;
+    else if (line.length + 1 + word.length <= limit) lines[lines.length - 1] = `${line} ${word}`;
+    else lines.push(word);
+  }
+  const kept = lines.slice(0, maxLines);
+  if (lines.length > maxLines) kept[maxLines - 1] = `${kept[maxLines - 1].slice(0, limit - 1)}…`;
+  return kept.map((line) => fit(line, size, width, size).text);
+}
+
 export const mix = (a, b, t) => '#' + [1, 3, 5].map((i) => {
   const [x, y] = [a, b].map((c) => parseInt(c.slice(i, i + 2), 16));
   return Math.round(x + (y - x) * t).toString(16).padStart(2, '0');
@@ -53,6 +67,7 @@ export class Card {
     this.body = [];
     this.defs = [];
     this.keyframes = new Map();
+    this.idles = new Map();
     this.letters = { 400: '', 700: '' };
   }
 
@@ -63,6 +78,22 @@ export class Card {
     const key = `${kind}${Math.round(time * 25)}${options.id ?? ''}`;
     if (!this.keyframes.has(key)) this.keyframes.set(key, this.#frames(kind, time, options));
     return `a ${key}`;
+  }
+
+  /** Motion that never stops, on top of the build and clear. `frames` must start and end in the same state. */
+  idle(name, seconds, frames, { delay = 0, timing = 'linear' } = {}) {
+    const late = Math.round(delay * 20) / 20;
+    const key = `${name}${late ? `-${Math.round(late * 20)}` : ''}`;
+    if (!this.idles.has(key)) {
+      const shared = [...this.idles.values()].some((i) => i.name === name);
+      this.idles.set(key, { name, css: `${shared ? '' : `@keyframes ${name}{${frames}}`}.${key}{animation:${name} ${seconds}s ${timing} ${late ? `-${late}s ` : ''}infinite}` });
+    }
+    return `i ${key}`;
+  }
+
+  /** A soft blink. Neighbours with rising `phase` (0 to 1) make a light that travels. */
+  twinkle(phase, seconds = 4, name = 'tw') {
+    return `ghost ${this.idle(`${name}${seconds * 10}`, seconds, '0%,100%{opacity:0}8%{opacity:1}30%{opacity:0}', { delay: (1 - (phase % 1)) * seconds })}`;
   }
 
   #frames(kind, t, { distance = 0, duration = 0.4 } = {}) {
@@ -80,6 +111,14 @@ export class Card {
         const off = `opacity:0;transform:translateY(-${distance}px)`;
         const on = 'opacity:1;transform:translateY(0)';
         return inOut(off, frame(t + 0.22, on), frame(t + 0.3, 'opacity:1;transform:translateY(-4px)'), range(t + 0.38, out, on), range(out + 0.25, this.loop, 'opacity:0;transform:translateY(0)'));
+      }
+      case 'flip': {
+        const off = 'opacity:0;transform:scaleX(0)';
+        return inOut(off, frame(t + 0.2, 'opacity:1;transform:scaleX(.5)'), range(t + 0.4, out, 'opacity:1;transform:scaleX(1)'), range(out + 0.25, this.loop, off));
+      }
+      case 'rise': {
+        const off = `opacity:0;transform:translateY(${distance || 16}px)`;
+        return inOut(off, range(t + duration, out, 'opacity:1;transform:translateY(0)'), range(out + 0.25, this.loop, off));
       }
       case 'fade':
         return inOut('opacity:0', range(t + duration, out, 'opacity:1'), range(out + 0.25, this.loop, 'opacity:0'));
@@ -111,17 +150,20 @@ export class Card {
   }
 
   async render() {
+    // A light that runs around the edge of every card.
+    const trace = this.idle('trace', this.width > 400 ? 9 : 5, '0%{opacity:1;stroke-dashoffset:100}100%{opacity:1;stroke-dashoffset:0}');
+    const edge = `<rect class="ghost ${trace}" x="1.5" y="1.5" width="${this.width - 3}" height="${this.height - 3}" rx="13.5" fill="none" stroke="${this.squares[3]}" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"/>`;
     const fonts = [];
     for (const weight of [400, 700]) if (this.letters[weight]) fonts.push(await fontFace(weight, this.letters[weight]));
     const moving = [...this.keyframes].map(([key, frames]) => `@keyframes ${key}{${frames}}.${key}{animation-name:${key}}`).join('');
     const style = `${fonts.join('')}text{font-family:JBM,"JetBrains Mono",ui-monospace,monospace;white-space:pre}`
       + `.a{transform-box:fill-box;transform-origin:center;animation-duration:${this.loop}s;animation-timing-function:ease-out;animation-iteration-count:infinite}`
-      + `.ghost{opacity:0}${moving}`
-      + '@media (prefers-reduced-motion:reduce){.a{animation:none}}';
+      + `.ghost{opacity:0}.i{transform-box:fill-box;transform-origin:center}${moving}${[...this.idles.values()].map((i) => i.css).join('')}`
+      + '@media (prefers-reduced-motion:reduce){.a,.i{animation:none}}';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.width} ${this.height}" width="${this.width}" height="${this.height}" role="img">`
       + `<title>${esc(this.title)}</title><style>${style.replaceAll('<', '\\3c ')}</style>`
       + (this.defs.length ? `<defs>${this.defs.join('')}</defs>` : '')
       + `<rect x="1" y="1" width="${this.width - 2}" height="${this.height - 2}" rx="14" fill="${this.colors.card}" stroke="${this.colors.border}" stroke-width="2"/>`
-      + `${this.body.join('')}</svg>\n`;
+      + `${this.body.join('')}${edge}</svg>\n`;
   }
 }

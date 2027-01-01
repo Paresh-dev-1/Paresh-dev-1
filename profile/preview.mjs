@@ -12,7 +12,7 @@ const html = (markdown) => markdown.split(/\n{2,}/).map((block) => {
   const heading = text.match(/^(#{1,3}) (.*)$/);
   if (heading) return `<h${heading[1].length}>${heading[2]}</h${heading[1].length}>`;
   if (text.startsWith('- ')) return `<ul>${text.split('\n').map((line) => `<li>${line.slice(2)}</li>`).join('')}</ul>`;
-  return /^<(p|table)/.test(text) || !text ? text : `<p>${text}</p>`;
+  return /^<(p|table|details|summary|\/details)/.test(text) || !text ? text : `<p>${text}</p>`;
 }).join('\n');
 
 async function page() {

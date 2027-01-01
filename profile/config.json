@@ -15,9 +15,24 @@
     ]
   },
   "about": [
-    {"date": "Jan 2026 - Present", "message": "Associate Software Developer at Waybeyond.tech, working on an Athlete Management System and an AI-powered knowledge base"},
-    {"date": "Jun 2025 - Jan 2026", "message": "Freelance full stack developer, building client web applications from database design to production deployment"},
-    {"date": "Dec 2021 - Jun 2025", "message": "B.Tech in Computer Science, R. C. Patel Institute of Technology, Shirpur"}
+    {
+      "date": "Jan 2026 - Present",
+      "title": "Associate Software Developer",
+      "place": "Waybeyond.tech",
+      "detail": "Contributing to an Athlete Management System and an AI-powered knowledge base."
+    },
+    {
+      "date": "Jun 2025 - Jan 2026",
+      "title": "Full Stack Developer",
+      "place": "Freelance",
+      "detail": "Built client web applications, from database design to production deployment."
+    },
+    {
+      "date": "Dec 2021 - Jun 2025",
+      "title": "B.Tech in Computer Science",
+      "place": "R. C. Patel Institute of Technology",
+      "detail": "Shirpur, Maharashtra."
+    }
   ],
   "stack": [
     {
@@ -107,24 +122,28 @@
   "projects": [
     {
       "name": "EnablerAI",
+      "scene": "answers",
       "link": "",
       "description": "AI research assistant for multi-document Q&A, with Hybrid RAG, reranking, source citations and real-time answer streaming.",
       "tags": ["Next.js", "Node.js", "Qdrant", "RAG"]
     },
     {
       "name": "AutoWiki AI",
+      "scene": "pages",
       "link": "",
       "description": "Agentic app that analyses GitHub repositories and writes their documentation, with semantic code search and multi-agent workflows.",
       "tags": ["Next.js", "TypeScript", "RAG", "MCP"]
     },
     {
       "name": "VenkateshAastro",
+      "scene": "orbits",
       "link": "https://venkateshaastro.com",
       "description": "Full-stack astrology web application with an interactive admin dashboard and JWT-based authentication.",
       "tags": ["React.js", "Express.js", "PostgreSQL"]
     },
     {
       "name": "Athlete Management System",
+      "scene": "runner",
       "link": "https://www.linkedin.com/posts/waybeyondtech_waybeyond-ams-teamappreciation-activity-7445832880724803584-ems2",
       "description": "Sports platform I contribute to as an Associate Software Developer at Waybeyond.tech.",
       "tags": ["Next.js", "Express.js", "MongoDB"]
