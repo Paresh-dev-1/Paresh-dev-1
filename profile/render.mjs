@@ -4,9 +4,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { logo } from './lib/icons.mjs';
 import { scenes } from './lib/scenes.mjs';
-import { GRID, TONES, portrait } from './lib/photo.mjs';
 import { pixelWord } from './lib/pixelfont.mjs';
-import { random } from './lib/random.mjs';
 import { compact, dateRange, languageSquares, streaks, towerHeight, weekday } from './lib/stats.mjs';
 import { Card, esc, fit, mix, textWidth, wrap } from './lib/svg.mjs';
 
@@ -17,7 +15,6 @@ const HALF = 630;
 
 const config = JSON.parse(await readFile('profile/config.json', 'utf8'));
 const data = await loadData();
-const face = await portrait(config.photo, config.name);
 
 /** Only real numbers: with nothing fetched, the cards that need data are left as they are. */
 async function loadData() {
@@ -32,44 +29,18 @@ const accent = (colors, mode) => colors.squares[mode === 'light' ? 3 : 4];
 // ---------------------------------------------------------------- 1. Header
 
 function header(colors, mode) {
-  const card = new Card({ name: 'header', width: FULL, height: 420, loop: 14, build: 3.6, colors, title: `${config.fullName}. ${config.role}. ${config.location}. ${config.summary}` });
-  card.edgeLight = true;
+  const card = new Card({ name: 'header', width: FULL, height: 476, loop: 14, build: 3.6, colors, title: `${config.fullName}. ${config.role}. ${config.location}. ${config.summary}` });
   const sq = colors.squares;
-  const next = random(config.name);
-
-  // Dark tones are deep red in both modes; bright tones are pale on light and glowing on dark.
-  const ramp = mode === 'light'
-    ? [mix(sq[4], colors.text, 0.45), sq[4], mix(sq[4], sq[3], 0.6), mix(sq[3], sq[2], 0.35), sq[2], mix(sq[2], sq[1], 0.55), sq[1]]
-    : [sq[1], mix(sq[1], sq[2], 0.7), mix(sq[2], sq[3], 0.35), mix(sq[2], sq[3], 0.85), mix(sq[3], sq[4], 0.6), mix(sq[4], colors.text, 0.25), mix(sq[4], colors.text, 0.6)];
-  const pitch = 9;
-  const size = 7.6;
-  const empty = [];
-  const groups = new Map(); // squares that share a moment and a shade are one path
-  face.forEach((tone, i) => {
-    const [cx, cy] = [i % GRID, Math.floor(i / GRID)];
-    const point = [30 + cx * pitch, 30 + cy * pitch];
-    if (tone < 0) return empty.push(point);
-    const moment = Math.round(((GRID - cy + cx * 0.5) / (GRID * 1.5)) * 28 + next() * 6);
-    const key = moment * TONES + tone;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(point);
-  });
-  card.add(card.squaresPath(empty, size, sq[0]));
-  for (const [key, points] of [...groups].sort((a, b) => a[0] - b[0])) {
-    card.add(card.squaresPath(points, size, ramp[key % TONES], card.anim('fade', Math.floor(key / TONES) * 0.07, { duration: 0.12 })));
-  }
-
-  // The name, on a grid that starts as a contribution graph.
-  const left = 432;
+  const left = 40;
   const room = FULL - 40 - left;
   const word = pixelWord(config.name);
-  const step = Math.min(21, Math.floor((room / (word.width + 2)) * 10) / 10);
+  const step = Math.min(32, Math.floor((room / (word.width + 2)) * 10) / 10);
   const cols = Math.floor((room + step * 0.16) / step);
   const cell = +(step * 0.84).toFixed(2);
-  const rows = Math.min(11, Math.floor(232 / step));
+  const rows = Math.max(9, Math.min(11, Math.floor(288 / step)));
   const top = 30;
-  const x0 = left + (room - cols * step + step * 0.16) / 2;
-  const shift = Math.floor((cols - word.width) / 2);
+  const x0 = left;
+  const shift = 1;
   const down = Math.floor((rows - 7) / 2);
   const all = [];
   for (let col = 0; col < cols; col++) for (let row = 0; row < rows; row++) all.push([x0 + col * step, top + row * step]);
@@ -87,13 +58,14 @@ function header(colors, mode) {
   card.add(`<g clip-path="url(#name)"><rect class="ghost ${card.anim('sweep', 3.6, { distance: room + beam, duration: 2.2 })}" x="${left - beam}" y="${top}" width="${beam}" height="${rows * step}" fill="url(#beam)"/></g>`);
 
   const below = top + rows * step;
-  const role = fit(config.role, 26, room - 24);
+  const role = fit(config.role, 32, room - 24);
   [...role.text].forEach((letter, i) => {
-    if (letter !== ' ') card.add(card.text(left + i * role.size * 0.6, below + 44, letter, { size: role.size, weight: 700, cls: card.anim('fade', 1.2 + i * 0.045, { duration: 0.04 }) }));
+    if (letter !== ' ') card.add(card.text(left + i * role.size * 0.6, below + 54, letter, { size: role.size, weight: 700, cls: card.anim('fade', 1.2 + i * 0.045, { duration: 0.04 }) }));
   });
-  card.add(`<rect class="${card.idle('blink', 1, '0%,49%{opacity:1}50%,100%{opacity:0}')}" x="${+(left + textWidth(role.text, role.size) + 6).toFixed(1)}" y="${+(below + 24).toFixed(1)}" width="13" height="24" rx="2" fill="${accent(colors, mode)}"/>`);
-  wrap(config.summary, 20, room, 2).forEach((line, i) => card.add(card.text(left, below + 80 + i * 27, line, { size: 20, fill: colors.secondary, cls: card.anim('rise', 2.6 + i * 0.2) })));
-  card.add(card.rect(left, below + 123, 15, accent(colors, mode), card.anim('pop', 3.1)), card.text(left + 26, below + 137, config.location, { size: 20, cls: card.anim('rise', 3.1) }));
+  card.add(`<rect class="${card.idle('blink', 1, '0%,49%{opacity:1}50%,100%{opacity:0}')}" x="${+(left + textWidth(role.text, role.size) + 6).toFixed(1)}" y="${+(below + 29).toFixed(1)}" width="16" height="30" rx="2" fill="${accent(colors, mode)}"/>`);
+  const summary = fit(config.summary, 22, room);
+  card.add(card.text(left, below + 96, summary.text, { size: summary.size, fill: colors.secondary, cls: card.anim('rise', 2.6) }));
+  card.add(card.rect(left, below + 121, 16, accent(colors, mode), card.anim('pop', 3.1)), card.text(left + 28, below + 136, config.location, { size: 22, cls: card.anim('rise', 3.1) }));
 
   return card;
 }
@@ -282,8 +254,8 @@ function chip(card, x, y, item, phase, colors, { height = 46, size = 19 } = {}) 
   const mark = item.icon ? 24 : 0;
   const width = +(textWidth(item.name, size) + 28 + (mark ? mark + 10 : 0)).toFixed(1);
   const box = (extra) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="8" ${extra}/>`;
-  const svg = box(item.icon ? `fill="${colors.squares[0]}"` : `fill="none" stroke="${colors.border}" stroke-width="2"`)
-    + (phase === null ? '' : box(`class="${card.twinkle(phase, 14)}" fill="none" stroke="${colors.squares[3]}" stroke-width="2"`))
+  const svg = box(`fill="${colors.squares[0]}"`)
+    + (phase === null ? '' : box(`class="${card.twinkle(phase, 14)}" fill="${mix(colors.squares[0], colors.squares[3], 0.38)}"`))
     + (mark ? logo(item.icon, x + 14, y + (height - mark) / 2, mark, colors) : '')
     + card.text(x + 14 + (mark ? mark + 10 : 0), y + height / 2 + size * 0.35, item.name, { size });
   return { svg, width };

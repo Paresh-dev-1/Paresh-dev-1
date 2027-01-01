@@ -150,9 +150,6 @@ export class Card {
   }
 
   async render() {
-    // A slow light around the edge, for the one card that asks for it.
-    const trace = this.edgeLight && this.idle('trace', 16, '0%{opacity:1;stroke-dashoffset:100}100%{opacity:1;stroke-dashoffset:0}');
-    const edge = !trace ? '' : `<rect class="ghost ${trace}" x="1.5" y="1.5" width="${this.width - 3}" height="${this.height - 3}" rx="13.5" fill="none" stroke="${this.squares[3]}" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"/>`;
     const fonts = [];
     for (const weight of [400, 700]) if (this.letters[weight]) fonts.push(await fontFace(weight, this.letters[weight]));
     const moving = [...this.keyframes].map(([key, frames]) => `@keyframes ${key}{${frames}}.${key}{animation-name:${key}}`).join('');
@@ -163,7 +160,7 @@ export class Card {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.width} ${this.height}" width="${this.width}" height="${this.height}" role="img">`
       + `<title>${esc(this.title)}</title><style>${style.replaceAll('<', '\\3c ')}</style>`
       + (this.defs.length ? `<defs>${this.defs.join('')}</defs>` : '')
-      + `<rect x="1" y="1" width="${this.width - 2}" height="${this.height - 2}" rx="14" fill="${this.colors.card}" stroke="${this.colors.border}" stroke-width="2"/>`
-      + `${this.body.join('')}${edge}</svg>\n`;
+      + `<rect width="${this.width}" height="${this.height}" rx="14" fill="${this.colors.card}"/>`
+      + `${this.body.join('')}</svg>\n`;
   }
 }

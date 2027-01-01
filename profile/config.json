@@ -5,15 +5,6 @@
   "role": "AI Full Stack Developer | MERN Stack | Generative AI",
   "location": "Pune, India",
   "summary": "I build and deploy full stack web applications, and AI features that use RAG and LLMs.",
-  "photo": {
-    "file": "profile/photo.jpg",
-    "crop": { "x": 200, "y": 24, "size": 126 },
-    "outline": [
-      [230, 70], [230, 58], [234, 48], [243, 40], [255, 37], [270, 38], [282, 43], [291, 53], [296, 64],
-      [297, 78], [301, 83], [300, 92], [296, 101], [291, 104], [293, 115], [294, 123], [308, 128], [330, 138],
-      [330, 150], [222, 150], [231, 145], [243, 141], [247, 127], [238, 118], [232, 107], [229, 95], [229, 83]
-    ]
-  },
   "about": [
     {
       "date": "Jan 2026 - Present",
