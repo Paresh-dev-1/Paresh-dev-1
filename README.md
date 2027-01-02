@@ -43,7 +43,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-light.svg" width="100%" alt="Contributions in the last year: 5 contributions, 28 Dec 2025 - 1 Jan 2027. 0 days current streak. 1 day longest streak, 8 Dec 2026"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-light.svg" width="100%" alt="Contributions in the last year: 13 contributions, 28 Dec 2025 - 2 Jan 2027. 1 day current streak, 2 Jan 2027. 1 day longest streak, 8 Dec 2026"></picture>
 </p>
 
 <p align="center">
